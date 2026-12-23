@@ -1,11 +1,3 @@
-data "azurerm_network_interface" "nic" {
-  for_each = var.vms
-
-    name                = each.value.nic-name
-    resource_group_name =  each.value.rg-name
-
-}
-
 resource "azurerm_linux_virtual_machine" "vm1" {
   for_each = var.vms
 

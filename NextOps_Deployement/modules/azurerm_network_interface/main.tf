@@ -1,11 +1,3 @@
-data "azurerm_subnet" "subnet" {
-  for_each = var.nics
-  name                 = each.value.subnet-name
-  virtual_network_name = each.value.vnet-name
-  resource_group_name  = each.value.rg-name
-}
-
-
 resource "azurerm_network_interface" "nic1" {
   for_each = var.nics
 
@@ -17,5 +9,6 @@ resource "azurerm_network_interface" "nic1" {
     name                          = "internal"
     subnet_id                     = data.azurerm_subnet.subnet[each.key].id
     private_ip_address_allocation = "Dynamic"
+    public_ip_address_id          = data.azurerm_public_ip.pip[each.key].id
   }
 }

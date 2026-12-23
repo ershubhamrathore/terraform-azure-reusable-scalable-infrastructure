@@ -26,7 +26,7 @@ flowchart TD
     RG --> PIP["Public IP resources"]
     RG --> NSG["Network security groups"]
     Subnet --> NIC["Network interfaces"]
-    PIP -. "created separately; not attached yet" .-> NIC
+    PIP --> NIC
     NSG -. "created separately; not attached yet" .-> NIC
     NIC --> VM["Linux virtual machines"]
 ```
@@ -159,7 +159,7 @@ az account show
    }
    ```
 
-   The NSG example denies inbound TCP traffic; change it only after narrowing the module's wildcard address and port settings to the access you actually require. The public IP and NSG are not attached to the NIC by the current modules.
+   The NSG example denies inbound TCP traffic; change it only after narrowing the module's wildcard address and port settings to the access you actually require. The public IPs are associated with NICs by matching map keys; the NSGs remain unattached.
 
 3. Initialize, format, and validate the configuration:
 
@@ -201,7 +201,7 @@ Do not share a state file between environments.
 **Do not use the current configuration for production without addressing these issues:**
 
 - **Broad NSG rule:** The NSG module currently hardcodes wildcard source and destination addresses and port ranges, with TCP as the protocol. Restrict the rule to the required sources, destinations, and ports before deployment.
-- **Network associations:** Public IP and NSG resources are created, but the network interface module does not associate either resource with a NIC. A VM created by this configuration should not be assumed to have a public IP or to be protected by the created NSG.
+- **Network associations:** Public IP resources are associated with NICs by matching their map keys. The NSG resources are still not associated with a NIC or subnet, so their rules do not protect the VMs.
 - **VM credentials:** The VM module uses password authentication and accepts `admin-password` as an input. Do not commit credentials in `.tfvars`, source control, or shared logs. Prefer SSH key authentication and an approved secrets-management workflow before production use.
 - **State contents:** Terraform state can contain sensitive values. The configured backend is local, so protect the state file and use an appropriately secured remote backend for shared deployments.
 - **Environment coverage:** QA and Prod configurations, automated tests, and CI/CD workflows are not currently included.
