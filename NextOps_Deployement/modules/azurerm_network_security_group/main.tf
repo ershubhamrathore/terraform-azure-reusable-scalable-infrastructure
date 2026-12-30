@@ -6,15 +6,28 @@ resource "azurerm_network_security_group" "nsg1" {
   resource_group_name = each.value.rg-name
 
   security_rule {
-    name                       = each.value.security-name
-    priority                   = each.value.security-priority
-    direction                  = each.value.security-direction
-    access                     = each.value.security-access
+    name                       = each.value.http-name
+    priority                   = each.value.http-priority
+    direction                  = "Inbound"
+    access                     = "Allow"
     protocol                   = "Tcp"
     source_port_range          = "*"
-    destination_port_range     = "*"
-    source_address_prefix      = "*"
+    destination_port_range     = each.value.http-port
+    source_address_prefix      = each.value.http-source
     destination_address_prefix = "*"
   }
+
+    security_rule {
+    name                       = each.value.ssh-name
+    priority                   = each.value.ssh-priority
+    direction                  = "Inbound"
+    access                     = "Allow"
+    protocol                   = "Tcp"
+    source_port_range          = "*"
+    destination_port_range     = each.value.ssh-port
+    source_address_prefix      = each.value.ssh-source
+    destination_address_prefix = "*"
+  }
+
 
 }

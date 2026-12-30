@@ -4,5 +4,5 @@ resource "azurerm_public_ip" "pip1" {
   name                = each.value.pip-name
   location            = each.value.pip-location
   resource_group_name = each.value.rg-name
-  allocation_method = "Static"
+  allocation_method   = "Static"
 }
