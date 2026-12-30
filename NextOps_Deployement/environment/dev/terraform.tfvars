@@ -1,3 +1,5 @@
+#Add the required entry in terraform.tfvars. The hardcoded values provided above are for reference only; update them according to your respective LLD (Low-Level Design).
+
 rgs = {
   dev = {
     rg-name     = "rg-nextops"
