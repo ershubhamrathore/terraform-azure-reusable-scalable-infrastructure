@@ -12,11 +12,11 @@ override.tf.json
 *_override.tf
 *_override.tf.json
 
-# Variable files may contain secrets; keep example templates
-*.tfvars
-*.tfvars.json
-!*.example.tfvars
-!*.example.tfvars.json
+# # Variable files may contain secrets; keep example templates
+# *.tfvars
+# *.tfvars.json
+# !*.example.tfvars
+# !*.example.tfvars.json
 
 # Local Terraform CLI configuration
 .terraformrc
